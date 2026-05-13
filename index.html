@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --text: #f0ede6;
+      --muted: #666;
+      --accent: #c8ff00;
+      --success: #c8ff00;
+      --error: #ff4d4d;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    input[type="number"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 1.5rem;
+      width: 130px;
+      padding: 14px 16px;
+      text-align: center;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    input[type="number"]:focus { border-color: var(--accent); }
+
+    button {
+      background: var(--accent);
+      color: #0e0e0e;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.88; }
+    button:active { transform: scale(0.97); }
+
+    .result {
+      font-family: 'DM Mono', monospace;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      min-height: 2rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .result.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .result.verdadero { color: var(--success); }
+    .result.falso     { color: var(--error); }
+    .result.vacio     { color: var(--muted); }
+
+    .line {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 3rem auto 1.5rem;
+    }
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="label">Cuestionario · v1</p>
+    <h1>Introduzca el número correspondiente</h1>
+
+    <div class="input-row">
+      <input type="number" id="numInput" placeholder="—" autofocus
+        onkeydown="if(event.key==='Enter') checkAnswer()" />
+      <button onclick="checkAnswer()">Confirmar</button>
+    </div>
+
+    <div class="result" id="resultado"></div>
+
+    <div class="line"></div>
+    <p class="footer">Ingrese y confirme</p>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const val = document.getElementById('numInput').value.trim();
+      const res = document.getElementById('resultado');
+
+      res.className = 'result';
+      res.textContent = '';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (val === '') {
+            res.textContent = 'ingrese un número';
+            res.classList.add('vacio', 'visible');
+          } else if (val === '197') {
+            res.textContent = '✓  verdadero';
+            res.classList.add('verdadero', 'visible');
+          } else {
+            res.textContent = '✗  falso';
+            res.classList.add('falso', 'visible');
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
